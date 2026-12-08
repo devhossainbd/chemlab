@@ -10,7 +10,15 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Configure Firebase in the Firebase Console:
+   - Register a Web app and copy its config values into a root `.env` file using `.env.example`.
+   - Enable **Authentication → Sign-in method → Anonymous**.
+   - Create a **Firestore Database** and a **Storage** bucket.
+   - Publish the included `firestore.rules` and `storage.rules` to their matching Firebase services.
+
+   The app signs in anonymously and keeps that identity on the device so private uploads remain available after restart. Firebase web config values are public client identifiers; access is protected by Authentication and the included owner-scoped rules.
+
+3. Start the app
 
    ```bash
    npx expo start
